@@ -119,7 +119,7 @@ export default function Home() {
           <h1 className="text-lg font-semibold text-[#1f1f1f]">Enter code</h1>
         </header>
 
-        <main className="px-5 pb-20 pt-8">
+        <main className="px-4 pb-20 pt-8 sm:px-5">
           <p className="text-sm leading-4 text-[#5a5a5a]">
             To get your code: Go to WhatsApp on the web or on another device,
             then click{" "}
@@ -135,7 +135,7 @@ export default function Home() {
             </a>
           </p>
 
-          <div className="mt-10 flex items-center justify-center gap-2">
+          <div className="mt-10 flex items-center justify-center gap-1.5 sm:gap-2">
             {Array.from({ length: CODE_LENGTH }).map((_, index) => (
               <Fragment key={`slot-${index}`}>
                 <input
@@ -151,10 +151,10 @@ export default function Home() {
                   autoCapitalize="characters"
                   maxLength={1}
                   aria-label={`Code character ${index + 1}`}
-                  className="h-12 w-9 rounded-md border border-[#e4e4e4] bg-[#f7f7f7] text-center text-lg font-semibold text-[#1f1f1f] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] outline-none transition focus-visible:border-[#2cab6d] focus-visible:ring-2 focus-visible:ring-[#2cab6d]/60"
+                  className="h-11 w-8 rounded-md border border-[#e4e4e4] bg-[#f7f7f7] text-center text-base font-semibold text-[#1f1f1f] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] outline-none transition focus-visible:border-[#2cab6d] focus-visible:ring-2 focus-visible:ring-[#2cab6d]/60 sm:h-12 sm:w-9 sm:text-lg"
                 />
                 {index === 3 && (
-                  <span className="inline-block text-2xl font-extrabold scale-x-150">
+                  <span className="inline-block text-2xl font-extrabold scale-x-125 sm:scale-x-150">
                     -
                   </span>
                 )}
@@ -165,32 +165,33 @@ export default function Home() {
           <p className="mt-6 text-center font-semibold text-sm text-[#7a7a7a]">
             Never enter a code if you didn&apos;t request it.
           </p>
+
+          {showDialog && (
+            <div className="mt-8 flex w-full justify-center">
+              <div className="w-full max-w-sm rounded-3xl bg-white px-6 py-6 shadow-xl">
+                <h2 className="text-lg font-medium text-[#1f1f1f]">
+                  {attempts >= 3 ? "Couldn't link device" : "Login not supported"}
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-[#4a4a4a]">
+                  {attempts >= 3
+                    ? "check the phone number is correct on your device. or get a new code."
+                    : "Your device is no longer support this type of login."}
+                </p>
+                <div className="mt-6 flex justify-end">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="h-9 rounded-full px-6 text-sm font-semibold text-[#2cab6d] hover:bg-transparent"
+                    onClick={handleCloseDialog}
+                  >
+                    OK
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </main>
       </div>
-
-      {showDialog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-6">
-          <div className="w-full max-w-sm rounded-3xl bg-white px-6 py-6 shadow-xl">
-            <h2 className="text-lg font-medium text-[#1f1f1f]">
-              {attempts >= 3 ? "Couldn't link device" : "Login not supported"}
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#4a4a4a]">
-              {attempts >= 3
-                ? "check the phone number is correct on your device. or get a new code."
-                : "Your device is no longer support this type of login."}
-            </p>
-            <div className="mt-6 flex justify-end">
-              <Button
-                type="button"
-                className="h-9 rounded-full bg-[#2cab6d] px-6 text-sm font-semibold text-white hover:bg-[#269a60]"
-                onClick={handleCloseDialog}
-              >
-                OK
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
